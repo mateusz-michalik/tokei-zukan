@@ -65,7 +65,7 @@ export interface StrapGeom {
 
 const LABELS: Record<string, string> = {
   oyster: 'Oyster bracelet', jubilee: 'Jubilee bracelet', beads: 'Beads of rice bracelet', president: 'President bracelet', mesh: 'Mesh bracelet',
-  smooth: 'Rubber', tropic: 'Tropic rubber', waffle: 'Waffle rubber', wave: 'Wave rubber', panels: 'Textured panel rubber', ribbed: 'Ribbed resin', segmented: 'Segmented resin',
+  smooth: 'Rubber', tropic: 'Tropic rubber', waffle: 'Waffle rubber', wave: 'Wave rubber', panels: 'Textured panel rubber', ribbed: 'Ribbed resin', segmented: 'Segmented resin', accordion: 'Accordion rubber',
 };
 
 /** A short human name for a strap, e.g. "Oyster bracelet, polished centre". `name` wins when set. */
@@ -161,6 +161,49 @@ export function strapSVG(s: Strap, geom: StrapGeom) {
     if (s.style === 'waffle') defs += `<pattern id="${id}p" patternUnits="userSpaceOnUse" width="4" height="2.2"><rect x="0" y="0" width="4" height="1" fill="${dark}" opacity=".45"/><rect x="0" y="1" width="4" height=".18" fill="${light}" opacity=".35"/></pattern>`;
     if (s.style === 'panels') defs += `<pattern id="${id}p" patternUnits="userSpaceOnUse" width=".92" height="1.16"><rect width=".92" height="1.16" fill="${shade(c, -.18)}"/><path d="M-.23,.28L0,.04L.46,.5L.92,.04L1.15,.28M-.23,.86L0,.62L.46,1.08L.92,.62L1.15,.86" fill="none" stroke="${dark}" stroke-width=".21" stroke-linejoin="round"/><path d="M-.23,.23L0,-.01L.46,.45L.92,-.01L1.15,.23M-.23,.81L0,.57L.46,1.03L.92,.57L1.15,.81" fill="none" stroke="${light}" stroke-width=".09" opacity=".65"/></pattern>`;
     for (const sy of halves) {
+      if (s.style === 'accordion') {
+        // Citizen Promaster diver polyurethane strap: plain between the lugs, then two wide moulded accordion bellows
+        // ribs just outside the lug tips (the first flaring slightly wider than the lug width, the second narrower)
+        // separated by deep shadow valleys, before settling into the smoothly tapering flat band.
+        const prof: [number, number][] = [
+          [start, lw / 2], [lugEnd - .2, lw / 2],
+          [lugEnd + .15, lw / 2 + .6], [lugEnd + .55, lw / 2 + 1.15], [lugEnd + 1.15, lw / 2 + 1.32],
+          [lugEnd + 2.55, lw / 2 + 1.3], [lugEnd + 3.15, lw / 2 + 1.05], [lugEnd + 3.65, lw / 2 + .7],
+          [lugEnd + 4.35, lw / 2 + .62], [lugEnd + 4.9, lw / 2 + .65],
+          [lugEnd + 5.45, lw / 2 + .72], [lugEnd + 7.4, lw / 2 + .66], [lugEnd + 8.3, lw / 2 + .52],
+          [lugEnd + 8.95, lw / 2 + .22], [lugEnd + 9.45, wAt(lugEnd + 9.45) / 2],
+          [end, wAt(end) / 2],
+        ];
+        const pts: [number, number][] = [];
+        for (let i = 0; i < prof.length; i++) {
+          const [d, hw] = prof[i];
+          if (d >= end) {
+            if (i > 0 && prof[i - 1][0] < end) {
+              const [d0, hw0] = prof[i - 1], t = (end - d0) / (d - d0);
+              pts.push([end, hw0 + (hw - hw0) * t]);
+            }
+            break;
+          }
+          pts.push([d, hw]);
+        }
+        const right = pts.map(([d, hw]) => `${f(hw)},${f(sy * d)}`);
+        const left = pts.map(([d, hw]) => `${f(-hw)},${f(sy * d)}`).reverse();
+        const shape = 'M' + [...right, ...left].join('L') + 'Z';
+        const gid = `${id}ac${sy < 0 ? 'u' : 'd'}`;
+        // Shading along the two bellows ribs from the lugs outwards: shadow under the lugs, lit convex rib 1, deep
+        // valley 1, lit convex rib 2, deep valley 2, then the flat band.
+        const stops: [number, number][] = [
+          [0, -.42], [.06, -.08], [.14, .2], [.26, .14], [.35, -.14], [.41, -.72], [.45, -.76], [.49, -.34],
+          [.56, .2], [.72, .14], [.81, -.14], [.87, -.7], [.92, -.74], [.96, -.18], [1, .02],
+        ];
+        defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(sy * (lugEnd - .35))}" x2="0" y2="${f(sy * (lugEnd + 10.5))}">${stops.map(([o, a]) => `<stop offset="${o}" stop-color="${shade(c, a)}"/>`).join('')}</linearGradient>`;
+        out += `<path d="${shape}" fill="url(#${gid})"/><path d="${shape}" fill="url(#${id}x)" opacity=".38"/>`;
+        // Subtle lit crest highlight across each bellows fold that fits inside the drawn length.
+        for (const [d, hw] of [[lugEnd + 1.55, lw / 2 + .88], [lugEnd + 6.4, lw / 2 + .38]] as const) {
+          if (d < end - .4) out += `<line x1="${f(-hw)}" y1="${f(sy * d)}" x2="${f(hw)}" y2="${f(sy * d)}" stroke="${light}" stroke-width=".4" stroke-linecap="round" opacity=".14"/>`;
+        }
+        continue;
+      }
       out += `<path d="${band(sy, start, end)}" fill="url(#${id}x)"/>`;
       if (s.style === 'panels') {
         const panelStart = lugEnd + .8;

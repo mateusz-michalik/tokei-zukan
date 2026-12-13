@@ -20,6 +20,7 @@ import { rolex1240600001Case } from './rolex1240600001';
 import { rolex1262340017Case } from './rolex1262340017';
 import { m7939a1a0nu0001Case } from './m7939a1a0nu0001';
 import { nj015056lCase } from './nj015056l';
+import { bn015605eCase } from './bn015605e';
 import { t1374071104100Case } from './t1374071104100';
 import { omega21030422003001Case } from './omega21030422003001';
 import { omega22010412101002Case } from './omega22010412101002';
@@ -58,7 +59,7 @@ describe('renderer', () => {
       for (const lighting of ['day', 'dusk', 'night'] as const) expect(bareAttributes(watchSVG(w, 5, { lighting })), `${w.id} at ${lighting}`).toEqual([]);
     }
   });
-  test.each(['seiko-spb317', 'seiko-ssc947', 'seiko-spb151', 'seiko-spb257', 'seiko-spb451', 'seiko-spb519', 'seiko-srpk01', 'seiko-srpe03', 'seiko-spb253', 'seiko-spb255', 'baltic-mk2-39-5', 'christopher-ward-c60-pro-300', 'oris-01-733-7707', 'serica-5303-1', 'seiko-ssk003', 'seiko-spb507', 'seiko-srpb43', 'casio-f-91w-1', 'casio-a168wa-1w', 'casio-dw-5600ue-1', 'hamilton-h69439931', 'omega-310-30-42-50-01-001', 'rolex-124060-0001', 'rolex-126234-0017', 'tudor-m7939a1a0nu-0001', 'citizen-nj0150-56l', 'tissot-t137-407-11-041-00', 'omega-210-30-42-20-03-001', 'omega-220-10-41-21-01-002'])('the detailed %s stays within the comparison SVG budget', id => {
+  test.each(['seiko-spb317', 'seiko-ssc947', 'seiko-spb151', 'seiko-spb257', 'seiko-spb451', 'seiko-spb519', 'seiko-srpk01', 'seiko-srpe03', 'seiko-spb253', 'seiko-spb255', 'baltic-mk2-39-5', 'christopher-ward-c60-pro-300', 'oris-01-733-7707', 'serica-5303-1', 'seiko-ssk003', 'seiko-spb507', 'seiko-srpb43', 'casio-f-91w-1', 'casio-a168wa-1w', 'casio-dw-5600ue-1', 'hamilton-h69439931', 'omega-310-30-42-50-01-001', 'rolex-124060-0001', 'rolex-126234-0017', 'tudor-m7939a1a0nu-0001', 'citizen-nj0150-56l', 'citizen-bn0156-05e', 'tissot-t137-407-11-041-00', 'omega-210-30-42-20-03-001', 'omega-220-10-41-21-01-002'])('the detailed %s stays within the comparison SVG budget', id => {
     const watch = CATALOG.find(w => w.id === id)!;
     const svg = watchSVG(watch, 8, { strapLen: 12 });
     // Bound both DOM complexity and markup size, independently of display resolution.
@@ -338,6 +339,43 @@ describe('renderer', () => {
     const outline = watchSVG(w, 8, { outline: true });
     expect(outline).toContain(`H4.15Q4.55,${-H - 2.15} 4.55,${-H - 1.75}`);
     expect(outline).toContain(`viewBox="-24 ${-H - 2.5} 48 ${2 * H + 5}"`);
+  });
+  test('the Promaster Diver BN0156-05E has its Eco-Drive print, orange minute hand, 4 oclock date, quartz seconds and blue lume', () => {
+    const watch = CATALOG.find(w => w.id === 'citizen-bn0156-05e')!;
+    const svg = watchSVG(watch, 8, { strapLen: 12 });
+    for (const t of ['CITIZEN', 'Eco-Drive', 'DIVER’S 200m', '7']) expect(svg).toContain(`>${t}</text>`);
+    // The bezel figures are drawn strokes, not a font, at 10 to 50.
+    expect(svg).not.toMatch(/>[1-5]0<\/text>/);
+    for (const a of [60, 120, 180, 240, 300]) expect(svg).toContain(`transform="rotate(${a})"/>`);
+    // Vivid orange minute hand, 4 o'clock crown/date rotation, and quartz 1-beat seconds hand.
+    expect(svg).toContain('fill="#F06E26"');
+    expect(svg).toContain('transform="rotate(30)"');
+    expect(svg).toContain('data-hand="second" data-beats="1" transform="rotate(211.5)"');
+    // Blue lume on the markers (main + 4 o'clock mini plot), both hands, bezel pip and seconds spearhead.
+    expect(svg.match(/data-lume="indices"/g)).toHaveLength(2);
+    expect(svg.match(/data-lume="hands"/g)).toHaveLength(2);
+    expect(svg.match(/data-lume="bezel"/g)).toHaveLength(1);
+    expect(svg.match(/data-lume="seconds"/g)).toHaveLength(1);
+    const night = nightify(svg, watch.night);
+    expect(night).toMatch(/fill="#8FD8FF" data-lume="hands"/);
+    expect(night).toMatch(/fill="#8FD8FF" data-lume="bezel"/);
+    // Moulded accordion strap bellows gradients on both halves.
+    expect(svg).toMatch(/fill="url\(#w\d+_sacu\)"/);
+    expect(svg).toMatch(/fill="url\(#w\d+_sacd\)"/);
+    // Without a date the 4 o'clock window and mini plot disappear.
+    const noDate = watchSVG({ ...watch, look: { ...watch.look, date: '' } }, 8);
+    expect(noDate).not.toContain('>7</text>');
+    expect(noDate.match(/data-lume="indices"/g)).toHaveLength(1);
+  });
+  test('the Promaster Diver BN0156-05E case is closed, with 20 mm lug openings and 4 oclock crown guards', () => {
+    const w = CATALOG.find(x => x.id === 'citizen-bn0156-05e')!;
+    const d = bn015605eCase(w.diameter, w.lugToLug!, w.lugWidth!);
+    const H = +(w.lugToLug! / 2).toFixed(3);
+    expect(d.endsWith('Z')).toBe(true);
+    expect(d).not.toMatch(broken);
+    // Lug openings at ±10, lug tips at ±H, crown guards projecting around 4 o'clock only.
+    for (const pt of [`10,${-H}`, `-10,${-H}`, `10,${H}`, `-10,${H}`, '22.862,7.783']) expect(d).toContain(pt);
+    expect(d).not.toContain('-22.862,');
   });
   test('the PRX has its dial print, framed date, 3 oclock crown and lume on the hands and batons', () => {
     const watch = CATALOG.find(w => w.id === 'tissot-t137-407-11-041-00')!;

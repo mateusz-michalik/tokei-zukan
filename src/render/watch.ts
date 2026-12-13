@@ -31,6 +31,7 @@ import { rolex1240600001SVG } from './rolex1240600001';
 import { rolex1262340017SVG } from './rolex1262340017';
 import { m7939a1a0nu0001SVG } from './m7939a1a0nu0001';
 import { nj015056lSVG } from './nj015056l';
+import { bn015605eSVG } from './bn015605e';
 import { t1374071104100SVG } from './t1374071104100';
 import { handRole, type HandRole } from './hands';
 
@@ -97,7 +98,7 @@ function drawWatch(w: RenderableWatch, o: WatchRenderOptions) {
   if (!out && slim) s += slimDialDefs(id, L);
   // strap
   if (!out && strapLen > 0) {
-    const strapStart = L.shape === 'willard' ? R * .88 : L.shape.startsWith('heritage') || L.shape === 'spb253' || L.shape === 'spb255' || L.shape === 'mk2-39-5' || L.shape === 'c60-pro-300' || L.shape === 'oris-771' || L.shape === 'serica-5303' ? R * .82 : L.shape === 'srpk01' || L.shape === 'srpe03' || L.shape === 'ssk003' ? R * .88 : L.shape === 'spb507' ? R * .78 : L.shape === 'srpb43' ? R * .8 : L.shape === 'f91w' || L.shape === 'a168' || L.shape === 'dw5600ue' ? LL / 2 - 3 : L.shape === 'h69439931' || L.shape === 'omega-31030425001001' || L.shape === 'omega-21030422003001' || L.shape === 'omega-22010412101002' || L.shape === 'rolex-1240600001' || L.shape === 'rolex-1262340017' || L.shape === 'm7939a1a0nu0001' || L.shape === 'nj015056l' ? R * .82 : L.shape === 't1374071104100' ? R * .9 : R * .4;
+    const strapStart = L.shape === 'willard' ? R * .88 : L.shape.startsWith('heritage') || L.shape === 'spb253' || L.shape === 'spb255' || L.shape === 'mk2-39-5' || L.shape === 'c60-pro-300' || L.shape === 'oris-771' || L.shape === 'serica-5303' ? R * .82 : L.shape === 'srpk01' || L.shape === 'srpe03' || L.shape === 'ssk003' ? R * .88 : L.shape === 'spb507' ? R * .78 : L.shape === 'srpb43' ? R * .8 : L.shape === 'f91w' || L.shape === 'a168' || L.shape === 'dw5600ue' ? LL / 2 - 3 : L.shape === 'h69439931' || L.shape === 'omega-31030425001001' || L.shape === 'omega-21030422003001' || L.shape === 'omega-22010412101002' || L.shape === 'rolex-1240600001' || L.shape === 'rolex-1262340017' || L.shape === 'm7939a1a0nu0001' || L.shape === 'nj015056l' || L.shape === 'bn015605e' ? R * .82 : L.shape === 't1374071104100' ? R * .9 : R * .4;
     const strap = o.strap ?? resolveStrap(w);
     // The PRX's link layout and taper belong to its own integrated bracelet, drawn at its fitted width; any other
     // bracelet on it is drawn as usual at the 12 mm attachment.
@@ -213,6 +214,12 @@ function drawWatch(w: RenderableWatch, o: WatchRenderOptions) {
     // fixed centre links stand 2.15 mm past the horn tips.
     s += nj015056lSVG({ D, LL, id, L, outline: !!out, stroke: st, outlineColor: oc, sw: o.sw || .5 });
     return { g: s, w: D + 4, h: out ? LL + 5 : LL + 2 * strapLen };
+  }
+  if (L.shape === 'bn015605e') {
+    // Citizen Promaster Diver Eco-Drive BN0156-05E: see bn015605e.ts. The guarded 4 o'clock crown stands 4.05 mm proud
+    // of the case (26.05 mm from the centre along 120°).
+    s += bn015605eSVG({ D, LL, lw, id, L, outline: !!out, stroke: st, outlineColor: oc, sw: o.sw || .5 });
+    return { g: s, w: D + 10, h: out ? LL : LL + 2 * strapLen };
   }
   if (L.shape === 't1374071104100') {
     // Tissot PRX Powermatic 80 40 mm T137.407.11.041.00: see t1374071104100.ts. The crown stands 2.85 mm proud of the

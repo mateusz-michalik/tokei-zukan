@@ -7,8 +7,9 @@
 export const MAKER_DOMAINS: Record<string, readonly string[]> = {
   Baltic: ['baltic-watches.com'],
   Casio: ['casio.com'],
-  // Run by Citizen Watch Company of America, Inc. (its terms), which also serves Canada at /ca/.
-  Citizen: ['citizenwatch.com'],
+  // citizenwatch.com is run by Citizen Watch Company of America, Inc. (also serving Canada at /ca/); citizen.jp is run
+  // by Citizen Watch Co., Ltd. (シチズン時計株式会社, its 特定商取引法 notice).
+  Citizen: ['citizenwatch.com', 'citizen.jp'],
   'Christopher Ward': ['christopherward.com'],
   Hamilton: ['hamiltonwatch.com'],
   // Omega Japan's store is run by Swatch Group Japan's Omega division (its 特定商取引法 notice, /conditions-of-sale).
