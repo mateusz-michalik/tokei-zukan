@@ -1,0 +1,70 @@
+{
+  "id": "citizen-bn0156-05e",
+  "brand": "Citizen",
+  "model": "Promaster Diver Eco-Drive",
+  "ref": "BN0156-05E",
+  "diameter": 44,
+  "lugToLug": 48.8,
+  "thickness": 11.5,
+  "lugWidth": 20,
+  "crystal": "Mineral, anti-reflective",
+  "bezel": "Unidirectional, 60-click, aluminium",
+  "movement": "Citizen E168 Eco-Drive",
+  "beats": 1,
+  "power": "6 months",
+  "water": 200,
+  "links": [
+    {
+      "label": "Citizen Japan",
+      "url": "https://citizen.jp/shop/promaster/g/gBN0156-05E/"
+    }
+  ],
+  "look": {
+    "shape": "bn015605e",
+    "caseColor": "#C8CCCF",
+    "dial": "#2D2F32",
+    "dialFinish": "matte",
+    "bezelType": "diver",
+    "bezel": "#141517",
+    "bezelText": "#F2F3F4",
+    "lume": "#F1F3F2",
+    "hands": "sword",
+    "handColor": "#D6DADF",
+    "accent": "#F06E26",
+    "markers": "dots",
+    "date": "4.5",
+    "crown": "4",
+    "chapter": true,
+    "subdials": 0
+  },
+  "strap": {
+    "type": "rubber",
+    "style": "accordion",
+    "color": "#25272A",
+    "name": "Black polyurethane diver strap"
+  },
+  "prices": [
+    {
+      "amount": 47300,
+      "currency": "JPY",
+      "market": "JP",
+      "kind": "current",
+      "variant": "BN0156-05E, black polyurethane strap",
+      "source": "https://citizen.jp/shop/promaster/g/gBN0156-05E/",
+      "sourceType": "manufacturer",
+      "verified": "2026-12-13",
+      "taxIncluded": true,
+      "note": "Citizen Japan official store: '￥47,300 (税抜価格￥43,000)'."
+    }
+  ],
+  "night": {
+    "glow": "#8FD8FF",
+    "parts": [
+      "hands",
+      "indices",
+      "bezel",
+      "seconds"
+    ],
+    "certainty": "likely"
+  }
+}
