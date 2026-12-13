@@ -1,0 +1,117 @@
+{
+  "id": "tissot-t120-807-11-051-00",
+  "brand": "Tissot",
+  "model": "Seastar 1000 Powermatic 80 40mm",
+  "ref": "T120.807.11.051.00",
+  "diameter": 40,
+  "lugToLug": 46,
+  "thickness": 12.48,
+  "lugWidth": 20,
+  "crystal": "Sapphire, anti-reflective underside",
+  "bezel": "Unidirectional, mineral insert",
+  "movement": "Powermatic 80.111 automatic",
+  "beats": 6,
+  "power": "80 h",
+  "water": 300,
+  "links": [
+    {
+      "label": "Tissot Australia",
+      "url": "https://www.tissotwatches.com/en-au/T1208071105100.html"
+    }
+  ],
+  "look": {
+    "shape": "t1208071105100",
+    "caseColor": "#C4C8CB",
+    "dial": "#2B2D30",
+    "dialFinish": "matte",
+    "bezelType": "diver",
+    "bezel": "#111214",
+    "bezelText": "#E8ECEE",
+    "lume": "#F2F4F2",
+    "hands": "sword",
+    "handColor": "#D8DCDF",
+    "accent": "#EEF1F3",
+    "markers": "dots",
+    "date": "6",
+    "crown": "3",
+    "subdials": 0
+  },
+  "strap": {
+    "type": "bracelet",
+    "style": "oyster",
+    "centre": "polished",
+    "name": "Stainless steel bracelet"
+  },
+  "prices": [
+    {
+      "amount": 695,
+      "currency": "CHF",
+      "market": "CH",
+      "kind": "current",
+      "variant": "T120.807.11.051.00, steel bracelet T605049459",
+      "source": "https://www.tissotwatches.com/de-ch/T1208071105100.html",
+      "sourceType": "manufacturer",
+      "verified": "2026-12-13",
+      "taxIncluded": true,
+      "note": "Tissot Switzerland: '695,00 CHF'. VAT included per Tissot's Swiss conditions of sale, section 3.1."
+    },
+    {
+      "amount": 1240,
+      "currency": "AUD",
+      "market": "AU",
+      "kind": "current",
+      "variant": "T120.807.11.051.00, steel bracelet T605049459",
+      "source": "https://www.tissotwatches.com/en-au/T1208071105100.html",
+      "sourceType": "manufacturer",
+      "verified": "2026-12-13",
+      "taxIncluded": true,
+      "note": "Tissot Australia: 'A$ 1,240.00'. GST included per Tissot's Australian conditions of sale, section 4.1."
+    },
+    {
+      "amount": 795,
+      "currency": "EUR",
+      "market": "DE",
+      "kind": "current",
+      "variant": "T120.807.11.051.00, steel bracelet T605049459",
+      "source": "https://www.tissotwatches.com/de-de/T1208071105100.html",
+      "sourceType": "manufacturer",
+      "verified": "2026-12-13",
+      "taxIncluded": true,
+      "note": "Tissot Germany: '795,00 € inkl. MwSt.'"
+    },
+    {
+      "amount": 875,
+      "currency": "USD",
+      "market": "US",
+      "kind": "current",
+      "variant": "T120.807.11.051.00, steel bracelet T605049459",
+      "source": "https://www.tissotwatches.com/en-us/T1208071105100.html",
+      "sourceType": "manufacturer",
+      "verified": "2026-12-13",
+      "taxIncluded": false,
+      "note": "Tissot US: '$875.00'. Taxes excluded per Tissot's US conditions of sale ('Price and Payment')."
+    },
+    {
+      "amount": 121000,
+      "currency": "JPY",
+      "market": "JP",
+      "kind": "current",
+      "variant": "T120.807.11.051.00, steel bracelet T605049459",
+      "source": "https://www.tissotwatches.com/ja-jp/T1208071105100.html",
+      "sourceType": "manufacturer",
+      "verified": "2026-12-13",
+      "note": "Tissot Japan: '¥ 121,000'. The product page doesn't state whether tax is included."
+    }
+  ],
+  "night": {
+    "glow": "#8FD8FF",
+    "parts": [
+      "hands",
+      "indices",
+      "bezel",
+      "seconds"
+    ],
+    "material": "Super-LumiNova",
+    "certainty": "likely"
+  }
+}

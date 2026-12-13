@@ -22,6 +22,7 @@ import { m7939a1a0nu0001Case } from './m7939a1a0nu0001';
 import { nj015056lCase } from './nj015056l';
 import { bn015605eCase } from './bn015605e';
 import { t1374071104100Case } from './t1374071104100';
+import { t1208071105100Case } from './t1208071105100';
 import { omega21030422003001Case } from './omega21030422003001';
 import { omega22010412101002Case } from './omega22010412101002';
 import { nightify } from './night';
@@ -59,7 +60,7 @@ describe('renderer', () => {
       for (const lighting of ['day', 'dusk', 'night'] as const) expect(bareAttributes(watchSVG(w, 5, { lighting })), `${w.id} at ${lighting}`).toEqual([]);
     }
   });
-  test.each(['seiko-spb317', 'seiko-ssc947', 'seiko-spb151', 'seiko-spb257', 'seiko-spb451', 'seiko-spb519', 'seiko-srpk01', 'seiko-srpe03', 'seiko-spb253', 'seiko-spb255', 'baltic-mk2-39-5', 'christopher-ward-c60-pro-300', 'oris-01-733-7707', 'serica-5303-1', 'seiko-ssk003', 'seiko-spb507', 'seiko-srpb43', 'casio-f-91w-1', 'casio-a168wa-1w', 'casio-dw-5600ue-1', 'hamilton-h69439931', 'omega-310-30-42-50-01-001', 'rolex-124060-0001', 'rolex-126234-0017', 'tudor-m7939a1a0nu-0001', 'citizen-nj0150-56l', 'citizen-bn0156-05e', 'tissot-t137-407-11-041-00', 'omega-210-30-42-20-03-001', 'omega-220-10-41-21-01-002'])('the detailed %s stays within the comparison SVG budget', id => {
+  test.each(['seiko-spb317', 'seiko-ssc947', 'seiko-spb151', 'seiko-spb257', 'seiko-spb451', 'seiko-spb519', 'seiko-srpk01', 'seiko-srpe03', 'seiko-spb253', 'seiko-spb255', 'baltic-mk2-39-5', 'christopher-ward-c60-pro-300', 'oris-01-733-7707', 'serica-5303-1', 'seiko-ssk003', 'seiko-spb507', 'seiko-srpb43', 'casio-f-91w-1', 'casio-a168wa-1w', 'casio-dw-5600ue-1', 'hamilton-h69439931', 'omega-310-30-42-50-01-001', 'rolex-124060-0001', 'rolex-126234-0017', 'tudor-m7939a1a0nu-0001', 'citizen-nj0150-56l', 'citizen-bn0156-05e', 'tissot-t137-407-11-041-00', 'tissot-t120-807-11-051-00', 'omega-210-30-42-20-03-001', 'omega-220-10-41-21-01-002'])('the detailed %s stays within the comparison SVG budget', id => {
     const watch = CATALOG.find(w => w.id === id)!;
     const svg = watchSVG(watch, 8, { strapLen: 12 });
     // Bound both DOM complexity and markup size, independently of display resolution.
@@ -681,6 +682,35 @@ describe('renderer', () => {
     expect(d).toContain('A20.5,20.5 0 0 1 -10,17.896');
     expect(d).toContain('A20.5,20.5 0 0 1 10,-17.896');
     expect(d).not.toMatch(broken);
+  });
+  test('the Tissot Seastar 1000 40mm has its dial print, stroke bezel figures, 6-beat seconds and blue lume', () => {
+    const watch = CATALOG.find(w => w.id === 'tissot-t120-807-11-051-00')!;
+    const svg = watchSVG(watch, 8, { strapLen: 12 });
+    for (const t of ['TISSOT', '1853', 'SEASTAR', 'POWERMATIC 80', '30 bar (300m / 1000 ft)', 'SWISS', 'MADE', '8']) {
+      expect(svg).toContain(`>${t}</text>`);
+    }
+    // Bezel figures 10–50 are drawn strokes, not font text.
+    expect(svg).not.toMatch(/>[1-5]0<\/text>/);
+    for (const a of [60, 120, 180, 240, 300]) expect(svg).toContain(`transform="rotate(${a})"/>`);
+    // Powermatic 80 beats at 21,600 vph (6 beats/s).
+    expect(svg).toContain('data-hand="second" data-beats="6" transform="rotate(221)"');
+    // Blue lume on the hands, indices (12 triangle, 3/9 batons, 8 dots), 12 bezel pip and seconds lollipop.
+    expect(svg.match(/data-lume="hands"/g)).toHaveLength(2);
+    expect(svg.match(/data-lume="indices"/g)).toHaveLength(4);
+    expect(svg.match(/data-lume="bezel"/g)).toHaveLength(1);
+    expect(svg.match(/data-lume="seconds"/g)).toHaveLength(1);
+    const night = nightify(svg, watch.night);
+    expect(night).toMatch(/fill="#8FD8FF" data-lume="hands"/);
+    expect(night).toMatch(/fill="#8FD8FF" data-lume="bezel"/);
+    expect(night).toMatch(/fill="#8FD8FF" data-lume="seconds"/);
+  });
+  test('the Tissot Seastar 1000 40mm case outline is closed with 20 mm lug openings and 3 oclock crown guards', () => {
+    const w = CATALOG.find(x => x.id === 'tissot-t120-807-11-051-00')!;
+    const d = t1208071105100Case(w.diameter, w.lugToLug!, w.lugWidth!);
+    expect(d.endsWith('Z')).toBe(true);
+    expect(d).not.toMatch(broken);
+    for (const pt of ['10,-23', '-10,-23', '10,23', '-10,23', '21.1,-3.25', '21.1,3.25']) expect(d).toContain(pt);
+    expect(d).not.toContain('-21.1,');
   });
   test('a watch without a strap set falls back to a leather strap in its legacy colour', () => {
     const svg = watchSVG({ diameter: 40, look: { strap: '#123456' } });
